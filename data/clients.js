@@ -7,6 +7,7 @@ export const allClients = [
   'stanbic',
   'jutem',
   'schneider',
+  'leadway',
 ];
 
 export const topClients = allClients.slice(0, 4);
