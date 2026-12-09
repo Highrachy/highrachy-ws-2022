@@ -15,7 +15,7 @@ import Label from './Label';
 // https://blog.devgenius.io/upload-files-to-amazon-s3-from-a-react-frontend-fbd8f0b26f5
 
 const UPLOAD_API_URL =
-  'https://prod-ballers-api-8303538dbc23.herokuapp.com/api/v1/user/upload-to-highrachy';
+  'https://api-ballers-ng-6fd80673d0d7.herokuapp.com/api/v1/user/upload-to-highrachy';
 
 const Upload = ({
   afterUpload,
@@ -76,8 +76,8 @@ const Upload = ({
         `'${
           fileToUpload.name
         }' is too large, please pick a file smaller than ${Humanize.fileSize(
-          maxFileSize
-        )}`
+          maxFileSize,
+        )}`,
       );
       return null;
     } else {
@@ -87,8 +87,8 @@ const Upload = ({
       if (!allowedFormats.includes(extension)) {
         setErrorMessage(
           `Unsupported extension. Only ${allowedFormats.join(
-            ', '
-          )} are allowed.`
+            ', ',
+          )} are allowed.`,
         );
         return null;
       }
@@ -110,7 +110,7 @@ const Upload = ({
           headers: { 'Content-Type': type },
           onUploadProgress: function (progressEvent) {
             var percentCompleted = Math.round(
-              (progressEvent.loaded * 100) / progressEvent.total
+              (progressEvent.loaded * 100) / progressEvent.total,
             );
             setProgress(percentCompleted);
           },
@@ -141,7 +141,7 @@ const Upload = ({
 
   const supportedFormats = allowedFormats.map((extension) => '.' + extension);
   const helpText = `Supported Formats: ${Humanize.oxford(
-    supportedFormats
+    supportedFormats,
   )} files. File size should be less than ${Humanize.fileSize(maxFileSize)}`;
 
   const accept = supportedFormats.join(',');
@@ -161,7 +161,7 @@ const Upload = ({
         className={classNames(
           'form-control',
           className,
-          getValidityClass(formikProps, name, showFeedback)
+          getValidityClass(formikProps, name, showFeedback),
         )}
       >
         {children ||
